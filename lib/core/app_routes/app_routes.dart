@@ -1,0 +1,63 @@
+// ignore_for_file: prefer_const_constructors
+import 'package:get/get.dart';
+import 'package:restaurant_booking/core/features/auth/forgot_password/forgot_password.dart';
+import 'package:restaurant_booking/core/features/auth/login_screen.dart';
+import 'package:restaurant_booking/core/features/auth/sign_up/sign_up_screen.dart';
+import 'package:restaurant_booking/core/features/auth/verification_mail_screen/verification_mail_screen.dart';
+import 'package:restaurant_booking/core/features/auth/verification_screen/verification_screen.dart';
+import 'package:restaurant_booking/core/features/booking/booking_screen.dart';
+import 'package:restaurant_booking/core/features/booking/reservation_screen.dart';
+import 'package:restaurant_booking/core/features/favourites/favourites_screen.dart';
+import 'package:restaurant_booking/core/features/home/home_screen.dart';
+import 'package:restaurant_booking/core/features/splash/onboarding_screen.dart';
+import 'package:restaurant_booking/core/features/splash/splash_screen.dart';
+
+
+///=========================App Routes=========================
+class AppRoutes {
+  static const String splashScreen = "/SplashScreen";
+  static const String homeScreen = "/HomeScreen";
+  static const String onboardingScreen = "/OnboardingScreen";
+  static const String loginScreen = "/LoginScreen";
+  static const String verificationMailScreen = "/VerificationMailScreen";
+  static const String verificationScreen = "/VerificationScreen";
+  static const String forgotPassword = "/ForgotPassword";
+  static const String signUpScreen = "/SignUpScreen";
+  static const String favouritesScreen = "/FavouritesScreen";
+  static const String bookingScreen = "/BookingScreen";
+  static const String reservationScreen = "/ReservationScreen";
+
+
+
+
+  static List<GetPage> routes = [
+
+ ///=========================== Onboarding Screen ==========================
+
+    GetPage(name: splashScreen, page: () => SplashScreen()),
+
+    GetPage(name: onboardingScreen, page: () => OnboardingScreen()),
+
+    ///=========================== auth Screen ==========================
+    GetPage(name: loginScreen, page: () => LoginScreen()),
+
+    GetPage(name: verificationMailScreen, page: () => VerificationMailScreen()),
+
+    GetPage(name: verificationScreen, page: () => VerificationScreen()),
+
+    GetPage(name: signUpScreen, page: () => SignUpScreen()),
+
+    GetPage(name: forgotPassword, page: () => ForgotPassword()),
+
+    GetPage(name: homeScreen, page: () => HomeScreen()),
+
+    GetPage(name: favouritesScreen, page: () => FavouritesScreen()),
+
+    GetPage(name: bookingScreen, page: () => BookingScreen()),
+
+    GetPage(name: reservationScreen, page: () => ReservationScreen()),
+
+
+
+  ];
+}
