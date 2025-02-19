@@ -88,8 +88,8 @@ class _BookingScreenState extends State<BookingScreen> {
                     width: double.infinity, // Define width of the container
                     height: 200, // Define height of the container
                     decoration: BoxDecoration(
-                      borderRadius:
-                          BorderRadius.circular(10), // Rounded corners
+                      borderRadius:BorderRadius.circular(10),
+                      // Rounded corners
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.2),

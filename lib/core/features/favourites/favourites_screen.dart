@@ -80,7 +80,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                   suffixIcon: Icon(Icons.search, color: AppColors.black_60),
                 ),
 
-                SizedBox(
+              /*  SizedBox(
                   height: 16.h,
                 ),
                 SingleChildScrollView(
@@ -107,7 +107,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                       );
                     }),
                   ),
-                ),
+                ),*/
 
                 SizedBox(
                   height: 16.h,

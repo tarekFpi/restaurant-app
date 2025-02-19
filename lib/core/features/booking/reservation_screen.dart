@@ -108,7 +108,7 @@ class _ReservationScreenState extends State<ReservationScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
-            Padding(
+                 Padding(
             padding: const EdgeInsets.all(12.0),
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
@@ -148,13 +148,13 @@ class _ReservationScreenState extends State<ReservationScreen> {
                       ),
                     ],
                   ),
-                  // Divider
+                  ///Divider
                   Container(
                     width: 1,
                     height: 30,
                     color: Colors.grey,
                   ),
-                  // Guests Section
+                  ///Guests Section
                   Row(
                     children: [
                       Icon(Icons.people, color: Colors.black),
@@ -171,7 +171,7 @@ class _ReservationScreenState extends State<ReservationScreen> {
           ),
 
                 Padding(
-                  padding: const EdgeInsets.all(12.0),
+                  padding: const EdgeInsets.only(top: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -252,6 +252,79 @@ class _ReservationScreenState extends State<ReservationScreen> {
                       ),
 
                       SizedBox(height: 16.h),
+
+                      Text('Select', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      SizedBox(height: 8.h),
+
+                       Row(
+                      children: [
+
+                        Container(
+                          width: 100.w,
+                          height: 30.h,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.appColors,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text("Indoor", style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          )),
+                        ),
+
+                        SizedBox(width: 8.w),
+
+                        Container(
+                          width: 100.w,
+                          height: 30.h,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppColors.black_60,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text("Outdoor", style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          )),
+                        ),
+                      ],
+                    ),
+
+                      SizedBox(height: 16.h),
+                      Text('Select Time', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      SizedBox(height: 8),
+
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: List.generate(6, (index){
+                            return  Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 4),
+                              child:  Container(
+                                width: 100.w,
+                                height: 30.h,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: AppColors.appColors,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Text("09:40 PM", style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                )),
+                              ),
+                            );
+                          }),
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 8.h,
+                      ),
                       // Number of Guests Section
                       Text('Number of Guests', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                       SizedBox(height: 8.h),
@@ -296,13 +369,12 @@ class _ReservationScreenState extends State<ReservationScreen> {
                   height: isTablet?70:60,
                   onTap: () {
 
-                    Get.toNamed(AppRoutes.reservationScreen);
+                    Get.toNamed(AppRoutes.paymentScreen);
 
                   },
                   title: "Book Table",
                   fontSize: isTablet ? 16 : 14,
                   fillColor: AppColors.appColors,
-
                 ),
                 SizedBox(
                   height: 16.h,

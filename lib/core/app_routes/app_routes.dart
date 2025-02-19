@@ -6,6 +6,7 @@ import 'package:restaurant_booking/core/features/auth/sign_up/sign_up_screen.dar
 import 'package:restaurant_booking/core/features/auth/verification_mail_screen/verification_mail_screen.dart';
 import 'package:restaurant_booking/core/features/auth/verification_screen/verification_screen.dart';
 import 'package:restaurant_booking/core/features/booking/booking_screen.dart';
+import 'package:restaurant_booking/core/features/booking/payment_screen.dart';
 import 'package:restaurant_booking/core/features/booking/reservation_screen.dart';
 import 'package:restaurant_booking/core/features/favourites/favourites_screen.dart';
 import 'package:restaurant_booking/core/features/home/home_screen.dart';
@@ -26,6 +27,7 @@ class AppRoutes {
   static const String favouritesScreen = "/FavouritesScreen";
   static const String bookingScreen = "/BookingScreen";
   static const String reservationScreen = "/ReservationScreen";
+  static const String paymentScreen = "/PaymentScreen";
 
 
 
@@ -56,6 +58,8 @@ class AppRoutes {
     GetPage(name: bookingScreen, page: () => BookingScreen()),
 
     GetPage(name: reservationScreen, page: () => ReservationScreen()),
+
+    GetPage(name: paymentScreen, page: () => PaymentScreen()),
 
 
 
