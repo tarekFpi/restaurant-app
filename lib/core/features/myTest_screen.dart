@@ -7,98 +7,108 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: PaymentMethodPage(),
+      home: ReservationCompletePage(),
     );
   }
 }
 
-class PaymentMethodPage extends StatefulWidget {
-  @override
-  _PaymentMethodPageState createState() => _PaymentMethodPageState();
-}
-
-class _PaymentMethodPageState extends State<PaymentMethodPage> {
-  // To manage the selected payment method
-  String? _selectedPaymentMethod = 'Master Card';
-
+class ReservationCompletePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Payment Method'),
         leading: IconButton(
-          icon: Icon(Icons.close),
+          icon: Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            // Navigate to the previous screen
           },
         ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.more_vert),
+            onPressed: () {
+              // Handle actions if needed
+            },
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Title
-            Text(
-              'Payment Method',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 20),
-
-            // Master Card and Visa Selection
-            _buildPaymentOption('Master Card', 'assets/mastercard.png', true),
-            _buildPaymentOption('Visa', 'assets/visa.png', false),
-
-            // Add Debit Card Option
-            ListTile(
-              leading: Icon(Icons.add, color: Colors.blue),
-              title: Text('Add Debit Card'),
-              onTap: () {
-                // Handle adding new card
-              },
-            ),
-            Divider(),
-
-            // Confirm and Pay Button
-            SizedBox(height: 20),
-            Center(
-              child: ElevatedButton(
-                onPressed: () {
-                  // Handle the payment confirmation
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  padding: EdgeInsets.symmetric(horizontal: 100, vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+            // Reservation Complete Notification
+            Container(
+              padding: EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10,
+                    offset: Offset(0, 4),
                   ),
+                ],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.check_circle, color: Colors.green, size: 30),
+                  SizedBox(width: 8),
+                  Text(
+                    'Reservation Complete',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 20),
+
+            // Description Text
+            Text(
+              'Etiam cras nec metus laoreet. Faucibus iaculis cras ut posuere.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, color: Colors.black54),
+            ),
+            SizedBox(height: 40),
+
+            // Buttons
+            ElevatedButton(
+              onPressed: () {
+                // Navigate to the restaurant booking page
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                padding: EdgeInsets.symmetric(horizontal: 100, vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  'Confirm and Pay',
-                  style: TextStyle(fontSize: 18),
+              ),
+              child: Text(
+                'View Restaurant Booking',
+                style: TextStyle(fontSize: 18),
+              ),
+            ),
+            SizedBox(height: 20),
+            OutlinedButton(
+              onPressed: () {
+                // Navigate to the home page
+              },
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(color: Colors.red),
+                padding: EdgeInsets.symmetric(horizontal: 100, vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
+              ),
+              child: Text(
+                'Return to Home',
+                style: TextStyle(fontSize: 18, color: Colors.red),
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  // Payment option row with the radio button
-  Widget _buildPaymentOption(String title, String iconPath, bool isSelected) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Image.asset(iconPath, width: 30),
-      title: Text(title),
-      trailing: Radio<String>(
-        value: title,
-        groupValue: _selectedPaymentMethod,
-        onChanged: (String? value) {
-          setState(() {
-            _selectedPaymentMethod = value;
-          });
-        },
       ),
     );
   }

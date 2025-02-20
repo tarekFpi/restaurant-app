@@ -88,6 +88,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+
                                 Text(
                                   'Ostuni Restaurant',
                                   style: TextStyle(
@@ -224,7 +225,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       builder: (BuildContext context) {
                         // UDE : SizedBox instead of Container for whitespaces
                         return SizedBox(
-                          height: MediaQuery.sizeOf(context).height,
+                          height: MediaQuery.sizeOf(context).height/2,
                           child: SingleChildScrollView(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -236,36 +237,69 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       // Title
-                                      const Text(
-                                        'Payment Method',
-                                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          
+                                          const Text(
+                                            'Payment Method',
+                                            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                                          ),
+                                          
+                                          InkWell(
+                                            onTap: (){
+                                              Navigator.pop(context);
+                                            },
+                                              child: Icon(Icons.clear,size: 32,))
+                                        ],
                                       ),
                                       const SizedBox(height: 20),
                             
                                       // Master Card and Visa Selection
                                       _buildPaymentOption('Master Card', 'assets/images/mastercard.png', true),
 
-                                      _buildPaymentOption('Visa', 'assets/images/visa.svg', false),
-                            
-                                      // Add Debit Card Option
-                                        ListTile(
-                                        leading: Icon(Icons.add, color: Colors.blue),
-                                        title: Text('Add Debit Card'),
-                                        onTap: () {
-                                          // Handle adding new card
-                                        },
+                                      _buildPaymentOption('Visa', 'assets/images/visa.png', false),
+
+                                      SizedBox(
+                                        height: 8.h,
                                       ),
+                                      // Add Debit Card Option
+                                        Container(
+                                          padding: EdgeInsets.all(12),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(12),
+                                            color: Colors.white,
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black.withOpacity(0.1),
+                                                blurRadius: 10,
+                                                offset: Offset(0, 4),
+                                              ),
+                                            ],
+                                          ),
+                                          child: ListTile(
+                                          leading: CircleAvatar(
+                                            backgroundColor: AppColors.appColors,
+                                              child: Padding(
+                                                padding: const EdgeInsets.all(8.0),
+                                                child: Icon(Icons.add, color: Colors.white),
+                                              )),
+                                          title: Text('Add Debit Card'),
+                                          onTap: () {
+                                            // Handle adding new card
+                                          },
+                                                                                ),
+                                        ),
                                       const Divider(),
                             
                                       // Confirm and Pay Button
                                       const SizedBox(height: 20),
 
-
-
                                       CustomButton(
                                         height: isTablet?70:60,
                                         onTap: () {
 
+                                          Get.toNamed(AppRoutes.addCardScreen);
                                         },
                                         title: "Confirm and Pay",
                                         fontSize: isTablet ? 16 : 14,
@@ -296,16 +330,19 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   Widget _buildBookingRow(IconData icon, String title, String value) {
-    return Row(
-      children: [
-        Icon(icon, color: Colors.black),
-        SizedBox(width: 8),
-        Text(
-          '$title: ',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        Text(value),
-      ],
+    return Container(
+
+      child: Row(
+        children: [
+          Icon(icon, color: Colors.black),
+          SizedBox(width: 8),
+          Text(
+            '$title: ',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Text(value),
+        ],
+      ),
     );
   }
 
@@ -321,23 +358,40 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   ///Payment option row with the radio button
   Widget _buildPaymentOption(String title, String iconPath, bool isSelected) {
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading:Image.asset(
-        "assets/images/mastercard.png",
-        height: 32.h,
-        width: 32.w,
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        padding: EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 10,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading:Image.asset(
+            iconPath,
+            height: 32.h,
+            width: 32.w,
+          ),
 
-      title: Text(title),
-      trailing: Radio<String>(
-        value: title,
-        groupValue: _selectedPaymentMethod,
-        onChanged: (String? value) {
-          setState(() {
-            _selectedPaymentMethod = value;
-          });
-        },
+          title: Text(title),
+          trailing: Radio<String>(
+            value: title,
+            groupValue: _selectedPaymentMethod,
+            onChanged: (String? value) {
+              setState(() {
+                _selectedPaymentMethod = value;
+              });
+            },
+          ),
+        ),
       ),
     );
   }
