@@ -98,6 +98,7 @@ class _ReservationCompleteScreenState extends State<ReservationCompleteScreen> {
               CustomButton(
                 height: 60.h,
                 onTap: () {
+                  Get.toNamed(AppRoutes.homeScreen);
                 },
                 title: "Return to Home",
                 fontSize: 12.sp,

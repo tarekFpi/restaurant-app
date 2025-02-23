@@ -51,8 +51,20 @@ class _RestaurantBookDetailsScreenState extends State<RestaurantBookDetailsScree
                     ],
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
+                      SizedBox(
+                        height: 4.h,
+                      ),
+                      CustomText(
+                        text: "Your Hotel",
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.black_80,
+                      ),
+                      SizedBox(
+                        height: 8.h,
+                      ),
                       Row(
                         children: [
                           ClipRRect(
@@ -152,25 +164,25 @@ class _RestaurantBookDetailsScreenState extends State<RestaurantBookDetailsScree
                               color: Colors.red,
                             ),
                           ),
-                          SizedBox(height: 10),
+
+                          SizedBox(height: 12.h),
+
                           _buildBookingRow(Icons.calendar_today, 'Dates', '12 - 14 Nov 2024'),
+
                           SizedBox(
-                            height: 8.h,
+                            height: 12.h,
                           ),
                           _buildBookingRow(Icons.person, 'Guest', '2 Guests'),
-                          SizedBox(
-                            height: 8.h,
+
+                 /*         SizedBox(
+                            height: 12.h,
                           ),
-                          _buildBookingRow(Icons.table_bar, 'Table type', 'Classic 2'),
+                          _buildBookingRow(Icons.table_bar, 'Table type', 'Classic 2'),*/
+
                           SizedBox(
-                            height: 8.h,
+                            height: 12.h,
                           ),
                           _buildBookingRow(Icons.phone, 'Phone', '+290 0921031193'),
-
-                          Container(
-                              width: MediaQuery.sizeOf(context).width,
-                              child: Text("-----------------------------------------------",style: TextStyle(color: AppColors.grey_3,fontWeight: FontWeight.bold,fontSize: 14.sp),)),
-
 
                         ],
                       )
@@ -183,41 +195,7 @@ class _RestaurantBookDetailsScreenState extends State<RestaurantBookDetailsScree
             ),
           ),
         ),
-        bottomNavigationBar: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
 
-              CustomButton(
-                height: 60.h,
-                onTap: () {
-                },
-                title: "View Restaurant Booking",
-                fontSize: 12.sp,
-                fillColor: AppColors.appColors,
-              ),
-
-              SizedBox(
-                height: 16.h,
-              ),
-
-              CustomButton(
-                height: 60.h,
-                onTap: () {
-                },
-                title: "Return to Home",
-                fontSize: 12.sp,
-                fillColor: AppColors.white,
-                textColor: AppColors.appColors,
-                isBorder: true,borderWidth: 1,
-              ),
-              SizedBox(
-                height: 16.h,
-              )
-            ],
-          ),
-        )
     );
   }
 

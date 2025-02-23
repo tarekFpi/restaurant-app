@@ -322,7 +322,7 @@ class _BookingScreenState extends State<BookingScreen> {
                           GridView.builder(
                             physics: NeverScrollableScrollPhysics(),
                              shrinkWrap: true,
-                           // scrollDirection: Axis.vertical,
+                           ///scrollDirection: Axis.vertical,
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2, // Two items per row
                               crossAxisSpacing: 10,
@@ -331,45 +331,49 @@ class _BookingScreenState extends State<BookingScreen> {
                             ),
                             itemCount:restaurantList.length, // Number of items
                             itemBuilder: (context, index) {
-                              return Padding(
-                                padding: EdgeInsets.only(bottom: 10),
-                                child:  Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    color: Colors.white,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withOpacity(0.1),
-                                        blurRadius: 8,
-                                        offset: Offset(0, 4),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      // Food image
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: Image.asset(
-                                          restaurantList[index]["image"]!, // Replace with your image asset
-                                          width: double.infinity,
-                                          height: 120,
-                                          fit: BoxFit.cover,
+                              return SingleChildScrollView(
+                                child: Padding(
+                                  padding: EdgeInsets.only(bottom: 10),
+                                  child:  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Colors.white,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.1),
+                                          blurRadius: 8,
+                                          offset: Offset(0, 4),
                                         ),
-                                      ),
-                                      // Food label
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Text(
-                                          'Italian Food',
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
+                                      ],
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+
+                                        ///Food image
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(8),
+                                          child: Image.asset(
+                                            restaurantList[index]["image"]!, // Replace with your image asset
+                                            width: double.infinity,
+                                            height: 120,
+                                            fit: BoxFit.cover,
                                           ),
                                         ),
-                                      ),
-                                    ],
+
+                                        ///Food label
+                                        Padding(
+                                          padding: const EdgeInsets.all(12.0),
+                                          child: Text(
+                                            'Italian Food',
+                                            style: TextStyle(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               );

@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_booking/core/components/custom_text/custom_text.dart';
 import 'package:restaurant_booking/core/features/discover/discover_screen.dart';
 import 'package:restaurant_booking/core/features/home/home_screen.dart';
+import 'package:restaurant_booking/core/features/reserved/reserved_screen.dart';
 import 'package:restaurant_booking/core/utils/app_colors/app_colors.dart';
 import 'package:restaurant_booking/core/utils/app_icons/app_icons.dart';
 import 'package:restaurant_booking/core/utils/app_strings/app_strings.dart';
@@ -54,10 +55,11 @@ class _NavBarState extends State<NavBar> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
+
         final isTablet = constraints.maxWidth > 600;
 
         return Container(
-          padding: EdgeInsets.symmetric(horizontal: isTablet ? 12.w : 20.w),
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
           decoration: BoxDecoration(
             color: AppColors.white_50,
             borderRadius: BorderRadius.only(
@@ -67,7 +69,7 @@ class _NavBarState extends State<NavBar> {
                 bottomRight: Radius.circular(12)
             ),
           ),
-          height: 90.h, // Adjust height for tablets
+          height: 85.h, // Adjust height for tablets
           width: constraints.maxWidth,
           alignment: Alignment.center,
           child: Row(
@@ -176,7 +178,7 @@ class _NavBarState extends State<NavBar> {
           Get.offAll(() => DiscoverHomeScreen());
           break;
         case 2:
-          Get.offAll(() => HomeScreen());
+          Get.offAll(() => ReservedScreen());
           break;
         case 3:
           Get.offAll(() => HomeScreen());

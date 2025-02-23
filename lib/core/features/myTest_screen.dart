@@ -1,114 +1,135 @@
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
+import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 
-
-
-class MyApp extends StatelessWidget {
+class MapScreen extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: ReservationCompletePage(),
-    );
-  }
+  _MapScreenState createState() => _MapScreenState();
 }
 
-class ReservationCompletePage extends StatelessWidget {
+class _MapScreenState extends State<MapScreen> {
+
+  GoogleMapController? _mapController;
+
+  final LatLng _startLocation = LatLng(37.7749, -122.4194); // Example Start Location (San Francisco)
+  final LatLng _endLocation = LatLng(37.7849, -122.4094); // Example End Location (Destination)
+
+  List<LatLng> polylineCoordinates = [];
+  Set<Marker> _markers = {};
+  Set<Polyline> _polylines = {};
+
+  String googleAPiKey = "AIzaSyDmf-zlsUHhh_9kgfAfXfsUdGqWmiiYSQU";
+
+  @override
+  void initState() {
+    super.initState();
+    _addMarkers();
+    _getPolyline(); // Fetches route
+  }
+
+  void _addMarkers() {
+    setState(() {
+      _markers.add(
+        Marker(
+          markerId: MarkerId("start"),
+          position: _startLocation,
+          infoWindow: InfoWindow(title: "Sector 22"),
+          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        ),
+      );
+
+      _markers.add(
+        Marker(
+          markerId: MarkerId("end"),
+          position: _endLocation,
+          infoWindow: InfoWindow(title: "Kansas"),
+          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        ),
+      );
+    });
+  }
+
+  void _getPolyline() async {
+
+    PolylinePoints polylinePoints = PolylinePoints();
+
+
+    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+      googleApiKey: googleAPiKey,
+      request: PolylineRequest(
+        origin: PointLatLng(_startLocation.latitude, _startLocation.longitude),
+        destination:PointLatLng(_endLocation.latitude, _endLocation.longitude),
+        mode: TravelMode.driving,
+        wayPoints: [PolylineWayPoint(location: "Sabo, Yaba Lagos Nigeria")],
+      ),
+    );
+
+    if (result.points.isNotEmpty) {
+
+      result.points.forEach((PointLatLng point) {
+        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+      });
+
+      setState(() {
+        _polylines.add(
+          Polyline(
+            polylineId: PolylineId("route"),
+            points: polylineCoordinates,
+            color: Colors.red,
+            width: 4,
+            patterns: [PatternItem.dash(20), PatternItem.gap(10)], // Dotted Route
+          ),
+        );
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () {
-            // Navigate to the previous screen
-          },
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.more_vert),
-            onPressed: () {
-              // Handle actions if needed
+      body: Stack(
+        children: [
+
+          ///Google Map
+          GoogleMap(
+            initialCameraPosition: CameraPosition(target: _startLocation, zoom: 14),
+            onMapCreated: (GoogleMapController controller) {
+              _mapController = controller;
             },
+            markers: _markers,
+            polylines: _polylines,
+            mapType: MapType.normal,
+            myLocationButtonEnabled: false,
           ),
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Reservation Complete Notification
-            Container(
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 10,
-                    offset: Offset(0, 4),
-                  ),
-                ],
+
+          // Floating Navigate Button
+          Positioned(
+            bottom: 30,
+            left: 16,
+            right: 16,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                minimumSize: Size(double.infinity, 50),
               ),
+              onPressed: () {
+                // Navigate action
+              },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.check_circle, color: Colors.green, size: 30),
+                  Icon(Icons.navigation, color: Colors.white),
                   SizedBox(width: 8),
-                  Text(
-                    'Reservation Complete',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
+                  Text("Navigate", style: TextStyle(color: Colors.white, fontSize: 16)),
                 ],
               ),
             ),
-            SizedBox(height: 20),
-
-            // Description Text
-            Text(
-              'Etiam cras nec metus laoreet. Faucibus iaculis cras ut posuere.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16, color: Colors.black54),
-            ),
-            SizedBox(height: 40),
-
-            // Buttons
-            ElevatedButton(
-              onPressed: () {
-                // Navigate to the restaurant booking page
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                padding: EdgeInsets.symmetric(horizontal: 100, vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              child: Text(
-                'View Restaurant Booking',
-                style: TextStyle(fontSize: 18),
-              ),
-            ),
-            SizedBox(height: 20),
-            OutlinedButton(
-              onPressed: () {
-                // Navigate to the home page
-              },
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: Colors.red),
-                padding: EdgeInsets.symmetric(horizontal: 100, vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              child: Text(
-                'Return to Home',
-                style: TextStyle(fontSize: 18, color: Colors.red),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

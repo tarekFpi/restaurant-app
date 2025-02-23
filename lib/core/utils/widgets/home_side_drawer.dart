@@ -93,10 +93,10 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                     children: [
 
 
-                      ///====================== My Earning  ======================>
+                      ///====================== My Profile  ======================>
                       ListTile(
                           title: CustomText(
-                            color: AppColors.black,
+                            color: AppColors.appColors,
                             text: "Profile",
                             fontSize: 14,
                             textAlign: TextAlign.start,
@@ -128,24 +128,25 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                       SizedBox(
                         height: 8.h,
                       ),
-                      ///====================== manage TimeSchedule ======================>
 
+                      ///====================== Favourites ======================>
                       ListTile(
                           title: CustomText(
                             color: AppColors.black_80,
-                            text: "Manage Schedule",
+                            text: "Favourites",
                             fontSize: 14,
                             textAlign: TextAlign.start,
                             fontWeight: FontWeight.w400,
                           ),
-                          leading: Icon(Icons.calendar_month_outlined),
+                          leading: Icon(Icons.favorite,color: AppColors.appColors,),
                           focusColor: Colors.white30,
                           trailing: Icon(Icons.arrow_forward),
                           onTap: () {
                             Navigator.pop(context);
-                           // Get.toNamed(AppRoutes.salonTimeScheduleScreen);
+                            Get.toNamed(AppRoutes.favouritesScreen);
                           }
                       ),
+
                       /// Divider to separate item
                       Divider(
                         height: 1,
@@ -154,7 +155,6 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                         indent: 16,
                         endIndent: 16,
                       ),
-
 
 
                       /// Divider to separate item
@@ -169,7 +169,6 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                       SizedBox(
                         height: 8.h,
                       ),
-
 
 
                       ///====================== settings ======================>

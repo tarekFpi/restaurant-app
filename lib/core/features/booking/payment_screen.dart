@@ -26,6 +26,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     return LayoutBuilder(builder: (context, constraints) {
       final isTablet = constraints.maxWidth > 600;
       return Scaffold(
@@ -72,7 +73,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
                       children: [
-                        // Restaurant Information
+                        ///Restaurant Information
                         Row(
                           children: [
                             ClipRRect(
@@ -141,24 +142,26 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                   color: Colors.red,
                                 ),
                               ),
-                              SizedBox(height: 10),
+                              SizedBox(height: 12.h),
                               _buildBookingRow(Icons.calendar_today, 'Dates', '12 - 14 Nov 2024'),
                               SizedBox(
-                                height: 8.h,
+                                height: 12.h,
                               ),
                               _buildBookingRow(Icons.person, 'Guest', '2 Guests'),
                               SizedBox(
-                                height: 8.h,
+                                height: 12.h,
                               ),
-                              _buildBookingRow(Icons.table_bar, 'Table type', 'Classic 2'),
-                              SizedBox(
-                                height: 8.h,
-                              ),
+                              //_buildBookingRow(Icons.table_bar, 'Table type', 'Classic 2'),
+
                               _buildBookingRow(Icons.phone, 'Phone', '+290 0921031193'),
 
-                          Container(
+                              SizedBox(
+                                height: 12.h,
+                              ),
+
+                           Container(
                             width: MediaQuery.sizeOf(context).width,
-                              child: Text("-----------------------------------------------",style: TextStyle(color: AppColors.grey_3,fontWeight: FontWeight.bold,fontSize: 14.sp),)),
+                              child: Text("-----------------------------------------------",style: TextStyle(color: AppColors.black_80,fontWeight: FontWeight.bold,fontSize: 14.sp),)),
 
                               SizedBox(
                                 height: 8.h,
@@ -174,14 +177,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                       color: Colors.red,
                                     ),
                                   ),
-                                  SizedBox(height: 10),
+                                  SizedBox(height: 12.h),
                                   _buildPriceDetailRow('Price', '\$139.00'),
                                   SizedBox(
-                                    height: 8.h,
+                                    height: 12.h,
                                   ),
                                   _buildPriceDetailRow('Admin fee', '\$2.50'),
                                   SizedBox(
-                                    height: 8.h,
+                                    height: 12.h,
                                   ),
                                   _buildPriceDetailRow('Total price', '\$141.50'),
                                 ],
@@ -287,6 +290,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                           title: Text('Add Debit Card'),
                                           onTap: () {
                                             // Handle adding new card
+
                                           },
                                                                                 ),
                                         ),

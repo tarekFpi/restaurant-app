@@ -87,7 +87,7 @@ class _ReservationScreenState extends State<ReservationScreen> {
               )
             ],
           ),
-          actions: [
+        /*  actions: [
 
             Padding(
               padding: const EdgeInsets.only(right: 8),
@@ -98,7 +98,7 @@ class _ReservationScreenState extends State<ReservationScreen> {
                 color: AppColors.black,
               ),
             )
-          ],
+          ],*/
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: isTablet ? 24 : 12),

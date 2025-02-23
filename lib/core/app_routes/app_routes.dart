@@ -13,6 +13,10 @@ import 'package:restaurant_booking/core/features/booking/reservation_screen.dart
 import 'package:restaurant_booking/core/features/booking/restaurant_book_details_screen.dart';
 import 'package:restaurant_booking/core/features/favourites/favourites_screen.dart';
 import 'package:restaurant_booking/core/features/home/home_screen.dart';
+import 'package:restaurant_booking/core/features/reserved/navigate_screen.dart';
+import 'package:restaurant_booking/core/features/reserved/re_schedule_request_screen.dart';
+import 'package:restaurant_booking/core/features/reserved/re_schedule_screen.dart';
+import 'package:restaurant_booking/core/features/reserved/reservation_request_screen.dart';
 import 'package:restaurant_booking/core/features/splash/onboarding_screen.dart';
 import 'package:restaurant_booking/core/features/splash/splash_screen.dart';
 
@@ -33,8 +37,11 @@ class AppRoutes {
   static const String paymentScreen = "/PaymentScreen";
   static const String addCardScreen = "/AddCardScreen";
   static const String reservationCompleteScreen = "/ReservationCompleteScreen";
-
   static const String restaurantBookDetailsScreen = "/RestaurantBookDetailsScreen";
+  static const String navigateScreen = "/NavigateScreen";
+  static const String reScheduleScreen = "/ReScheduleScreen";
+  static const String reservationRequestScreen = "/ReservationRequestScreen";
+  static const String reScheduleRequestScreen = "/ReScheduleRequestScreen";
 
 
 
@@ -73,6 +80,14 @@ class AppRoutes {
     GetPage(name: reservationCompleteScreen, page: () => ReservationCompleteScreen()),
 
     GetPage(name: restaurantBookDetailsScreen, page: () => RestaurantBookDetailsScreen()),
+
+    GetPage(name: navigateScreen, page: () => NavigateScreen()),
+
+    GetPage(name: reScheduleScreen, page: () => ReScheduleScreen()),
+
+    GetPage(name: reservationRequestScreen, page: () => ReservationRequestScreen()),
+
+    GetPage(name: reScheduleRequestScreen, page: () => ReScheduleRequestScreen()),
 
 
 

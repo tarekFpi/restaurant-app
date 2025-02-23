@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:restaurant_booking/core/app_routes/app_routes.dart';
 import 'package:restaurant_booking/core/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:restaurant_booking/core/components/custom_text/custom_text.dart';
 import 'package:restaurant_booking/core/components/custom_text_field/custom_text_field.dart';
@@ -12,7 +13,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:restaurant_booking/core/utils/widgets/home_side_drawer.dart';
-
+import 'package:get/get.dart';
 
 class DiscoverHomeScreen extends StatefulWidget {
   const DiscoverHomeScreen({super.key});
@@ -81,7 +82,7 @@ class _DiscoverHomeScreenState extends State<DiscoverHomeScreen> {
           ),
           actions: [
 
-            Padding(
+           /* Padding(
               padding: const EdgeInsets.only(right: 8),
               child: CustomNetworkImage(
                 imageUrl: AppConstants.profileImage,
@@ -90,7 +91,7 @@ class _DiscoverHomeScreenState extends State<DiscoverHomeScreen> {
                 boxShape: BoxShape.circle,
                 border: Border.all(color: AppColors.primary, width: 1),
               ),
-            ),
+            ),*/
           ],
         ),
         body: Padding(
@@ -230,51 +231,56 @@ class _DiscoverHomeScreenState extends State<DiscoverHomeScreen> {
         scrollDirection: Axis.horizontal,
         itemCount: foodList.length,
         itemBuilder: (context, index) {
-          return Padding(
-            padding: EdgeInsets.only(right: 10,bottom: 8),
-            child: Container(
-              width: 150,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 1)],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-                    child: Image.asset(
-                      foodList[index]["image"]!,
-                      height: 90,
-                      width: 150,
-                      fit: BoxFit.cover,
+          return GestureDetector(
+            onTap: (){
+              Get.toNamed(AppRoutes.bookingScreen);
+            },
+            child: Padding(
+              padding: EdgeInsets.only(right: 10,bottom: 8),
+              child: Container(
+                width: 150,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 1)],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                      child: Image.asset(
+                        foodList[index]["image"]!,
+                        height: 90,
+                        width: 150,
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(foodList[index]["name"]!, style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16.sp)),
-                        SizedBox(height: 3),
-                        Row(
-                          children: [
-                            Icon(Icons.location_on, size: 14, color: Colors.red),
-                            SizedBox(width: 4),
-                            Expanded(
-                              child: Text(
-                                foodList[index]["location"]!,
-                                style: TextStyle(fontSize: 12, color: Colors.grey),
-                                overflow: TextOverflow.ellipsis,
+                    Padding(
+                      padding: EdgeInsets.all(8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(foodList[index]["name"]!, style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16.sp)),
+                          SizedBox(height: 3),
+                          Row(
+                            children: [
+                              Icon(Icons.location_on, size: 14, color: Colors.red),
+                              SizedBox(width: 4),
+                              Expanded(
+                                child: Text(
+                                  foodList[index]["location"]!,
+                                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );
@@ -347,8 +353,11 @@ class _DiscoverHomeScreenState extends State<DiscoverHomeScreen> {
                       backgroundColor: Colors.red,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
-                    onPressed: () {},
-                    child: Text("Book", style: TextStyle(color: Colors.white)),
+                    onPressed: () {
+
+                      Get.toNamed(AppRoutes.bookingScreen);
+                    },
+                    child: Text("Booking", style: TextStyle(color: Colors.white)),
                   ),
                 ),
               ],
