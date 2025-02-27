@@ -160,7 +160,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           SizedBox(height: isTablet ? 30.h : 20.h),
 
                           /// Login Button
-
                           CustomButton(
                             height: isTablet?70:60,
                             onTap: () {

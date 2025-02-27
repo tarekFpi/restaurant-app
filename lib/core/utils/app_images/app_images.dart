@@ -18,6 +18,8 @@ class AppImages {
   static const String checkImage = "$basePath/check.png";
 
   static const String routeMap = "$basePath/routeMap.png";
+  static const String routeMap2 = "$basePath/map.png";
+  static const String remove = "$basePath/remove.png";
   static const String recipe = "$basePath/recipe.png";
   static const String bannerImage = "$basePath/banner.png";
 

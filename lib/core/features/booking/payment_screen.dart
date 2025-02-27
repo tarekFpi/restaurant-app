@@ -23,6 +23,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   // To manage the selected payment method
   String? _selectedPaymentMethod = 'Master Card';
 
+  bool isCreditCardSelected = true;
 
   @override
   Widget build(BuildContext context) {
@@ -228,7 +229,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       builder: (BuildContext context) {
                         // UDE : SizedBox instead of Container for whitespaces
                         return SizedBox(
-                          height: MediaQuery.sizeOf(context).height/2,
+                          height: MediaQuery.sizeOf(context).height/3,
                           child: SingleChildScrollView(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -267,48 +268,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                         height: 8.h,
                                       ),
                                       // Add Debit Card Option
-                                        Container(
-                                          padding: EdgeInsets.all(12),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(12),
-                                            color: Colors.white,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black.withOpacity(0.1),
-                                                blurRadius: 10,
-                                                offset: Offset(0, 4),
-                                              ),
-                                            ],
-                                          ),
-                                          child: ListTile(
-                                          leading: CircleAvatar(
-                                            backgroundColor: AppColors.appColors,
-                                              child: Padding(
-                                                padding: const EdgeInsets.all(8.0),
-                                                child: Icon(Icons.add, color: Colors.white),
-                                              )),
-                                          title: Text('Add Debit Card'),
-                                          onTap: () {
-                                            // Handle adding new card
 
-                                          },
-                                                                                ),
-                                        ),
-                                      const Divider(),
-                            
-                                      // Confirm and Pay Button
-                                      const SizedBox(height: 20),
 
-                                      CustomButton(
-                                        height: isTablet?70:60,
-                                        onTap: () {
-
-                                          Get.toNamed(AppRoutes.addCardScreen);
-                                        },
-                                        title: "Confirm and Pay",
-                                        fontSize: isTablet ? 16 : 14,
-                                        fillColor: AppColors.appColors,
-                                      ),
                                     ],
                                   ),
                                 )
@@ -331,6 +292,132 @@ class _PaymentScreenState extends State<PaymentScreen> {
           )
       );
     });
+  }
+
+
+  Widget _buildHeader() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          "Payment Method",
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        IconButton(
+          icon: Icon(Icons.close),
+          onPressed: () {
+            // Close modal or navigate back
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCreditCardSelection() {
+    return ListTile(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      tileColor: Colors.grey[100],
+      leading: Checkbox(
+        value: isCreditCardSelected,
+        onChanged: (value) {
+          setState(() {
+            isCreditCardSelected = value!;
+          });
+        },
+      ),
+      title: Text(
+        "Credit Card",
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset('assets/visa.png', width: 30), // Replace with actual images
+          SizedBox(width: 5),
+          Image.asset('assets/mastercard.png', width: 30),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentDetailsForm() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildLabel("Card Holder Name"),
+        _buildTextField("Eyasin Islam"),
+        SizedBox(height: 10),
+        _buildLabel("Card Number"),
+        _buildTextField("1867 8362 3828 3672 3839"),
+        SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildLabel("Expire Date"),
+                  _buildTextField("06/29"),
+                ],
+              ),
+            ),
+            SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildLabel("CVV"),
+                  _buildTextField("729"),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLabel(String label) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 5),
+      child: Text(
+        label,
+        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.grey[600]),
+      ),
+    );
+  }
+
+  Widget _buildTextField(String placeholder) {
+    return TextField(
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: Colors.grey[100],
+        hintText: placeholder,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide.none,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildConfirmButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.red,
+          padding: EdgeInsets.symmetric(vertical: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        onPressed: () {
+          // Payment confirmation logic
+        },
+        child: Text("Confirm", style: TextStyle(fontSize: 16, color: Colors.white)),
+      ),
+    );
   }
 
   Widget _buildBookingRow(IconData icon, String title, String value) {
@@ -362,38 +449,43 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   ///Payment option row with the radio button
   Widget _buildPaymentOption(String title, String iconPath, bool isSelected) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: Container(
-        padding: EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 10,
-              offset: Offset(0, 4),
-            ),
-          ],
-        ),
-        child: ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading:Image.asset(
-            iconPath,
-            height: 32.h,
-            width: 32.w,
+    return GestureDetector(
+      onTap: (){
+        Get.toNamed(AppRoutes.addCardScreen);
+      },
+      child: Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Container(
+          padding: EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 10,
+                offset: Offset(0, 4),
+              ),
+            ],
           ),
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading:Image.asset(
+              iconPath,
+              height: 32.h,
+              width: 32.w,
+            ),
 
-          title: Text(title),
-          trailing: Radio<String>(
-            value: title,
-            groupValue: _selectedPaymentMethod,
-            onChanged: (String? value) {
-              setState(() {
-                _selectedPaymentMethod = value;
-              });
-            },
+            title: Text(title),
+            trailing: Radio<String>(
+              value: title,
+              groupValue: _selectedPaymentMethod,
+              onChanged: (String? value) {
+                setState(() {
+                  _selectedPaymentMethod = value;
+                });
+              },
+            ),
           ),
         ),
       ),

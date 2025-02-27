@@ -179,8 +179,6 @@ class _ReservedScreenState extends State<ReservedScreen> {
                           ),
 
 
-
-
                         ],
                       ),
                     )
@@ -425,7 +423,7 @@ class _ReservedScreenState extends State<ReservedScreen> {
                           height: 30.h,
                           width: 100.w,
                           onTap: () {
-
+                            Get.toNamed(AppRoutes.bookingScreen);
                           },
                           title: "Re-Book",
                           fontSize: 12.sp,

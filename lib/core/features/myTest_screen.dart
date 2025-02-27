@@ -1,132 +1,136 @@
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:flutter_polyline_points/flutter_polyline_points.dart';
-import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 
-class MapScreen extends StatefulWidget {
-  @override
-  _MapScreenState createState() => _MapScreenState();
+void main() {
+  runApp(MyApp());
 }
 
-class _MapScreenState extends State<MapScreen> {
-
-  GoogleMapController? _mapController;
-
-  final LatLng _startLocation = LatLng(37.7749, -122.4194); // Example Start Location (San Francisco)
-  final LatLng _endLocation = LatLng(37.7849, -122.4094); // Example End Location (Destination)
-
-  List<LatLng> polylineCoordinates = [];
-  Set<Marker> _markers = {};
-  Set<Polyline> _polylines = {};
-
-  String googleAPiKey = "AIzaSyDmf-zlsUHhh_9kgfAfXfsUdGqWmiiYSQU";
-
+class MyApp extends StatelessWidget {
   @override
-  void initState() {
-    super.initState();
-    _addMarkers();
-    _getPolyline(); // Fetches route
-  }
-
-  void _addMarkers() {
-    setState(() {
-      _markers.add(
-        Marker(
-          markerId: MarkerId("start"),
-          position: _startLocation,
-          infoWindow: InfoWindow(title: "Sector 22"),
-          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-        ),
-      );
-
-      _markers.add(
-        Marker(
-          markerId: MarkerId("end"),
-          position: _endLocation,
-          infoWindow: InfoWindow(title: "Kansas"),
-          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-        ),
-      );
-    });
-  }
-
-  void _getPolyline() async {
-
-    PolylinePoints polylinePoints = PolylinePoints();
-
-
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      googleApiKey: googleAPiKey,
-      request: PolylineRequest(
-        origin: PointLatLng(_startLocation.latitude, _startLocation.longitude),
-        destination:PointLatLng(_endLocation.latitude, _endLocation.longitude),
-        mode: TravelMode.driving,
-        wayPoints: [PolylineWayPoint(location: "Sabo, Yaba Lagos Nigeria")],
-      ),
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ReviewsScreen(),
     );
-
-    if (result.points.isNotEmpty) {
-
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-
-      setState(() {
-        _polylines.add(
-          Polyline(
-            polylineId: PolylineId("route"),
-            points: polylineCoordinates,
-            color: Colors.red,
-            width: 4,
-            patterns: [PatternItem.dash(20), PatternItem.gap(10)], // Dotted Route
-          ),
-        );
-      });
-    }
   }
+}
+
+class ReviewsScreen extends StatelessWidget {
+  final List<Map<String, dynamic>> reviews = [
+    {"name": "Kim Borndy", "rating": 4.5, "review": "Amazing! The room is good, better than the picture.", "avatar": "assets/user1.png"},
+    {"name": "Mirai Kamazuki", "rating": 5.0, "review": "The service is on point, and I really like the facilities. Good job!", "avatar": "assets/user2.png"},
+    {"name": "Izenkilen", "rating": 5.0, "review": "The service is on point, and I really like the facilities. Good job!", "avatar": "assets/user3.png"},
+    {"name": "Rezikan Akay", "rating": 5.0, "review": "The service is on point, and I really like the facilities. Good job!", "avatar": "assets/user4.png"},
+    {"name": "Rezingkaly", "rating": 5.0, "review": "The service is on point, and I really like the facilities. Good job!", "avatar": "assets/user5.png"},
+    {"name": "Andizky", "rating": 5.0, "review": "The service is on point, and I really like the facilities. Good job!", "avatar": "assets/user6.png"},
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        children: [
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () {},
+        ),
+        title: Text("Reviews", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+        centerTitle: true,
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildRatingSummary(),
+            SizedBox(height: 20),
+            Text("Reviews (${reviews.length})", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            SizedBox(height: 10),
+            Expanded(child: _buildReviewsList()),
+          ],
+        ),
+      ),
+    );
+  }
 
-          ///Google Map
-          GoogleMap(
-            initialCameraPosition: CameraPosition(target: _startLocation, zoom: 14),
-            onMapCreated: (GoogleMapController controller) {
-              _mapController = controller;
-            },
-            markers: _markers,
-            polylines: _polylines,
-            mapType: MapType.normal,
-            myLocationButtonEnabled: false,
+  Widget _buildRatingSummary() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text("4.4", style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold)),
+        Row(
+          children: List.generate(5, (index) {
+            return Icon(Icons.star, color: index < 4 ? Colors.amber : Colors.grey, size: 22);
+          }),
+        ),
+        SizedBox(height: 4),
+        Text("Based on 532 reviews", style: TextStyle(color: Colors.grey, fontSize: 14)),
+        SizedBox(height: 10),
+        _buildRatingProgressBar(5, 0.8),
+        _buildRatingProgressBar(4, 0.6),
+        _buildRatingProgressBar(3, 0.3),
+        _buildRatingProgressBar(2, 0.2),
+        _buildRatingProgressBar(1, 0.1),
+      ],
+    );
+  }
+
+  Widget _buildRatingProgressBar(int stars, double percentage) {
+    return Row(
+      children: [
+        Text("$stars", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+        SizedBox(width: 5),
+        Expanded(
+          child: LinearProgressIndicator(
+            value: percentage,
+            backgroundColor: Colors.grey[300],
+            valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
           ),
+        ),
+      ],
+    );
+  }
 
-          // Floating Navigate Button
-          Positioned(
-            bottom: 30,
-            left: 16,
-            right: 16,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                minimumSize: Size(double.infinity, 50),
-              ),
-              onPressed: () {
-                // Navigate action
-              },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.navigation, color: Colors.white),
-                  SizedBox(width: 8),
-                  Text("Navigate", style: TextStyle(color: Colors.white, fontSize: 16)),
-                ],
-              ),
+  Widget _buildReviewsList() {
+    return ListView.builder(
+      itemCount: reviews.length,
+      itemBuilder: (context, index) {
+        return _buildReviewCard(reviews[index]);
+      },
+    );
+  }
+
+  Widget _buildReviewCard(Map<String, dynamic> review) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 22,
+            backgroundImage: AssetImage(review["avatar"]),
+          ),
+          SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(review["name"], style: TextStyle(fontWeight: FontWeight.bold)),
+                    Row(
+                      children: [
+                        Icon(Icons.star, color: Colors.amber, size: 16),
+                        Text(review["rating"].toString(), style: TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
+                  ],
+                ),
+                SizedBox(height: 4),
+                Text(review["review"], style: TextStyle(color: Colors.grey[700])),
+              ],
             ),
           ),
         ],

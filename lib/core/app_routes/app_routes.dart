@@ -13,10 +13,17 @@ import 'package:restaurant_booking/core/features/booking/reservation_screen.dart
 import 'package:restaurant_booking/core/features/booking/restaurant_book_details_screen.dart';
 import 'package:restaurant_booking/core/features/favourites/favourites_screen.dart';
 import 'package:restaurant_booking/core/features/home/home_screen.dart';
+import 'package:restaurant_booking/core/features/language/language_screen.dart';
+import 'package:restaurant_booking/core/features/notification/notification_screen.dart';
+import 'package:restaurant_booking/core/features/profile/edit_profile_screen.dart';
+import 'package:restaurant_booking/core/features/profile/faqs_screen.dart';
+import 'package:restaurant_booking/core/features/profile/my_booking_screen.dart';
+import 'package:restaurant_booking/core/features/profile/profile_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/navigate_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/re_schedule_request_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/re_schedule_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/reservation_request_screen.dart';
+import 'package:restaurant_booking/core/features/reserved/write_review_screen.dart';
 import 'package:restaurant_booking/core/features/splash/onboarding_screen.dart';
 import 'package:restaurant_booking/core/features/splash/splash_screen.dart';
 
@@ -42,7 +49,13 @@ class AppRoutes {
   static const String reScheduleScreen = "/ReScheduleScreen";
   static const String reservationRequestScreen = "/ReservationRequestScreen";
   static const String reScheduleRequestScreen = "/ReScheduleRequestScreen";
-
+  static const String notificationScreen = "/NotificationScreen";
+  static const String profileScreen = "/ProfileScreen";
+  static const String editProfileScreen = "/EditProfileScreen";
+  static const String myBookingScreen = "/MyBookingScreen";
+  static const String writeReviewScreen = "/WriteReviewScreen";
+  static const String languageScreen = "/LanguageScreen";
+  static const String faqsScreen = "/FaqsScreen";
 
 
 
@@ -89,6 +102,19 @@ class AppRoutes {
 
     GetPage(name: reScheduleRequestScreen, page: () => ReScheduleRequestScreen()),
 
+    GetPage(name: notificationScreen, page: () => NotificationScreen()),
+
+    GetPage(name: profileScreen, page: () => ProfileScreen()),
+
+    GetPage(name: editProfileScreen, page: () => EditProfileScreen()),
+
+    GetPage(name: myBookingScreen, page: () => MyBookingScreen()),
+
+    GetPage(name: writeReviewScreen, page: () => WriteReviewScreen()),
+
+    GetPage(name: languageScreen, page: () => LanguageScreen()),
+
+    GetPage(name: faqsScreen, page: () => FaqsScreen()),
 
 
   ];

@@ -74,8 +74,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  
-                  Icon(Icons.arrow_drop_down,color: Colors.black,size: 28,)
                 ],
               )
             ],
@@ -83,21 +81,13 @@ class _HomeScreenState extends State<HomeScreen> {
           actions: [
 
             IconButton(
+              color: Colors.red,
               onPressed: () {
 
-
+                Get.toNamed(AppRoutes.notificationScreen);
               },
-              icon: Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child:SvgPicture.asset(
-                  'assets/icons/loveicon.svg',
-                  semanticsLabel: 'My SVG Image',
-                  height:  isTablet?42.h:32.h,
-                  width:  isTablet?42.w:32.w,
-
-                ),
-              ),
-            )
+              icon: Icon(Icons.notification_important_outlined,color: Colors.red,),
+            ),
           ],
         ),
         body: Padding(
@@ -135,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: AppColors.black,
                 ),
 
-                Image.asset(AppImages.routeMap),
+                Image.asset(AppImages.routeMap2),
 
                Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

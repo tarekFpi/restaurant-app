@@ -138,7 +138,7 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                             textAlign: TextAlign.start,
                             fontWeight: FontWeight.w400,
                           ),
-                          leading: Icon(Icons.favorite,color: AppColors.appColors,),
+                          leading: Icon(Icons.favorite),
                           focusColor: Colors.white30,
                           trailing: Icon(Icons.arrow_forward),
                           onTap: () {

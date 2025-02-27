@@ -33,13 +33,47 @@ class _BookingScreenState extends State<BookingScreen> {
   }*/
 
   List<Map<String, String>> restaurantList = [
+    {"image": "assets/images/recipe1.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
+    {"image": "assets/images/recipe1.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
+    {"image": "assets/images/recipe1.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
     {"image": "assets/images/recipe.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
-    {"image": "assets/images/recipe.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
-    {"image": "assets/images/recipe.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
-    {"image": "assets/images/recipe.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
-    {"image": "assets/images/recipe.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
+    {"image": "assets/images/recipe1.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
     {"image": "assets/images/recipe.png", "name": "Ambrosia Hotel & Restaurant", "location": "Kazi Deiry, Taiger Pass, Chittagong"},
   ];
+
+  final List<Map<String, dynamic>> categories = [
+    {
+      "title": "AMERICAN",
+      "items": [
+        {"name": "Chicken burger", "price": 20.00, "rating": 3.8, "image": "assets/images/recipe1.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe1.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe1.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe1.png"},
+      ],
+    },
+    {
+      "title": "MEXICAN",
+      "items": [
+        {"name": "Chicken burger", "price": 20.00, "rating": 3.8, "image": "assets/images/recipe.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe1.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe1.png"},
+      ],
+    },
+
+    { ///Lunch Special
+      "title": "LUNCH SPECIAL",
+      "items": [
+        {"name": "Chicken burger", "price": 20.00, "rating": 3.8, "image": "assets/images/recipe1.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe1.png"},
+        {"name": "Cheese burger", "price": 15.00, "rating": 4.5, "image": "assets/images/recipe.png"},
+      ],
+    }
+  ];
+
+
+
   bool _isExpanded = false;
 
   @override
@@ -73,7 +107,7 @@ class _BookingScreenState extends State<BookingScreen> {
           ),
         ),
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: isTablet ? 24 : 12),
+          padding: EdgeInsets.symmetric(horizontal: 8),
           child: SingleChildScrollView(
             scrollDirection: Axis.vertical,
             child: Obx(() {
@@ -306,85 +340,99 @@ class _BookingScreenState extends State<BookingScreen> {
                   ),
 
                   if(bookingController.booking_currentIndex.value==1)
-                    Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Restaurant Title and Rating
-                          Text(
-                            "Ostuni Restaurant",
-                            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                          ),
-                          SizedBox(height: 10),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
 
-                          ///Grid View of Food Images and Labels
-                          GridView.builder(
-                            physics: NeverScrollableScrollPhysics(),
-                             shrinkWrap: true,
-                           ///scrollDirection: Axis.vertical,
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2, // Two items per row
-                              crossAxisSpacing: 10,
-                              mainAxisSpacing: 10,
-                              childAspectRatio: 1,
+                        ///Restaurant Title and Rating
+                        Row(
+                          children: [
+
+                            SizedBox(width: 8),
+                            Text(
+                              "Ostuni Restaurant",
+                              style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
                             ),
-                            itemCount:restaurantList.length, // Number of items
-                            itemBuilder: (context, index) {
-                              return SingleChildScrollView(
-                                child: Padding(
-                                  padding: EdgeInsets.only(bottom: 10),
-                                  child:  Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8),
-                                      color: Colors.white,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.1),
-                                          blurRadius: 8,
-                                          offset: Offset(0, 4),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
+                            Spacer(),
+                            Icon(Icons.star, color: Colors.orange),
+                            Text("4.7 (628+)", style: TextStyle(fontSize: 16)),
+                          ],
+                        ),
 
-                                        ///Food image
-                                        ClipRRect(
-                                          borderRadius: BorderRadius.circular(8),
-                                          child: Image.asset(
-                                            restaurantList[index]["image"]!, // Replace with your image asset
-                                            width: double.infinity,
-                                            height: 120,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
+                        SizedBox(height: 16.h),
 
-                                        ///Food label
-                                        Padding(
-                                          padding: const EdgeInsets.all(12.0),
-                                          child: Text(
-                                            'Italian Food',
-                                            style: TextStyle(
-                                              fontSize: 14.sp,
-                                              fontWeight: FontWeight.bold,
+                        ///Grid View of Food Images and Labels
+                        ListView(
+                          physics: NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          children: categories.map((category) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  category["title"],
+                                  style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
+                                ),
+                                SizedBox(
+                                  height: 230.h, // Adjust height as needed
+                                  child: ListView.builder(
+                                     //physics: NeverScrollableScrollPhysics(),
+
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: category["items"].length,
+                                    itemBuilder: (context, index) {
+
+                                      return Container(
+                                        width: 180,
+                                        margin: EdgeInsets.only(right: 16,top: 12),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.neutral02,
+                                          borderRadius: BorderRadius.circular(15),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            SizedBox(
+                                              height: 4.h,
                                             ),
-                                          ),
+                                            ClipRRect(
+                                              borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                                              child: Image.asset("${category["items"][index]["image"]}", height: 120.h, width: double.infinity, fit: BoxFit.cover),
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.all(8.0),
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Icon(Icons.star, color: Colors.amber, size: 16),
+                                                      SizedBox(width: 4),
+                                                      Text("${category["items"][index]["rating"]}", style: TextStyle(fontWeight: FontWeight.bold)),
+                                                    ],
+                                                  ),
+                                                  SizedBox(height: 4),
+                                                  Text("${category["items"][index]["name"]}", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+                                                  SizedBox(height: 4),
+                                                  Text("\$${category["items"][index]["price"]}", style: TextStyle(fontSize: 16.sp, color: Colors.red,fontWeight:FontWeight.w600)),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ],
-                                    ),
+                                      );
+                                    },
                                   ),
                                 ),
-                              );
-                            },
-                          ),
-                        ],
-                      ),
+                                SizedBox(height: 20),
+                              ],
+                            );
+                          }).toList(),
+                        )
+                      ],
                     ),
 
                   if(bookingController.booking_currentIndex.value==2)
-
                    Column(
                      crossAxisAlignment: CrossAxisAlignment.start,
                      children: [
@@ -428,8 +476,6 @@ class _BookingScreenState extends State<BookingScreen> {
                        )
                      ],
                    ),
-
-
 
                 ],
               );
@@ -566,5 +612,4 @@ class _BookingScreenState extends State<BookingScreen> {
       ),
     );
   }
-
 }
