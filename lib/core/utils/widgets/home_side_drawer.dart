@@ -7,12 +7,14 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:restaurant_booking/core/app_routes/app_routes.dart';
+import 'package:restaurant_booking/core/components/custom_button/custom_button.dart';
 import 'package:restaurant_booking/core/components/custom_netwrok_image/custom_network_image.dart';
 import 'package:restaurant_booking/core/components/custom_text/custom_text.dart';
 import 'package:restaurant_booking/core/helper/shared_prefe/shared_prefe.dart';
 import 'package:restaurant_booking/core/utils/app_colors/app_colors.dart';
 import 'package:restaurant_booking/core/utils/app_const/app_const.dart';
 import 'package:restaurant_booking/core/utils/app_icons/app_icons.dart';
+import 'package:restaurant_booking/core/utils/app_images/app_images.dart';
 import 'package:restaurant_booking/core/utils/app_strings/app_strings.dart';
 
 
@@ -42,8 +44,6 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context,constraints){
-
-      final isTablet = constraints.maxWidth > 600;
 
       return Container(
         decoration: BoxDecoration(
@@ -96,8 +96,8 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                       ///====================== My Profile  ======================>
                       ListTile(
                           title: CustomText(
-                            color: AppColors.appColors,
-                            text: "Profile",
+                            color: AppColors.black_80,
+                            text: "Review",
                             fontSize: 14,
                             textAlign: TextAlign.start,
                             fontWeight: FontWeight.w400,
@@ -111,7 +111,7 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                           trailing: Icon(Icons.arrow_forward),
                           onTap: () {
                             Navigator.pop(context);
-                        //    Get.toNamed(AppRoutes.salonEarningScreen);
+                           Get.toNamed(AppRoutes.reviewScreen);
                           }
                       ),
 
@@ -170,50 +170,7 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                         height: 8.h,
                       ),
 
-
-                      ///====================== settings ======================>
-
-                      ListTile(
-                          title: CustomText(
-                            color: AppColors.black_80,
-                            text: "settings",
-                            fontSize: 14,
-                            textAlign: TextAlign.start,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          leading: Icon(Icons.settings),
-                          focusColor: Colors.white30,
-                          trailing: Icon(Icons.arrow_forward),
-                          onTap: () {
-                            Navigator.pop(context);
-                           // Get.toNamed(AppRoutes.settingScreen);
-                          }
-                      ),
-                      /// Divider to separate item
-                      Divider(
-                        height: 1,
-                        thickness: 1,
-                        color: Colors.grey,
-                        indent: 16,
-                        endIndent: 16,
-                      ),
-
-                      /// Divider to separate item
-                      Divider(
-                        height: 1,
-                        thickness: 1,
-                        color: Colors.grey,
-                        indent: 16,
-                        endIndent: 16,
-                      ),
-
-
-                      SizedBox(
-                        height: 8.h,
-                      ),
-
                       ///====================== aboutUs ======================>
-
                       ListTile(
                           title: CustomText(
                             color: AppColors.black_80,
@@ -227,7 +184,7 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                           trailing: Icon(Icons.arrow_forward),
                           onTap: () {
                             Navigator.pop(context);
-                         //   Get.toNamed(AppRoutes.aboutUsScreen);
+                           Get.toNamed(AppRoutes.aboutUSScreen);
                           }
                       ),
                       /// Divider to separate item
@@ -239,13 +196,11 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                         endIndent: 16,
                       ),
 
-
                       SizedBox(
                         height: 8.h,
                       ),
 
                       ///====================== privacyPolicy ======================>
-
                       ListTile(
                           title: CustomText(
                             color: AppColors.black_80,
@@ -259,7 +214,7 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                           trailing: Icon(Icons.arrow_forward),
                           onTap: () {
                             Navigator.pop(context);
-                          //  Get.toNamed(AppRoutes.privacyPolicyScreen);
+                            Get.toNamed(AppRoutes.privacypolicyScreen);
                           }
                       ),
                       /// Divider to separate item
@@ -275,7 +230,6 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                       ),
 
                       ///====================== termsAndConditions ======================>
-
                       ListTile(
                           title: CustomText(
                             color: AppColors.black_80,
@@ -289,9 +243,10 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                           trailing: Icon(Icons.arrow_forward),
                           onTap: () {
                             Navigator.pop(context);
-                            //Get.toNamed(AppRoutes.termsConditionsScreen);
+                            Get.toNamed(AppRoutes.termsConditionsScreen);
                           }
                       ),
+
                       /// Divider to separate item
                       Divider(
                         height: 1,
@@ -305,9 +260,7 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                       ),
 
 
-
                       ///====================== Log Out======================>
-
                       ListTile(
                           title: CustomText(
                             color: AppColors.black_80,
@@ -320,10 +273,66 @@ class _HomeSideDrawerState extends State<HomeSideDrawer> {
                           focusColor: Colors.white30,
                           trailing: Icon(Icons.arrow_forward),
                           onTap: () {
-                            Navigator.pop(context);
-                            Get.offNamed(AppRoutes.loginScreen);
 
-                            SharePrefsHelper.remove(AppConstants.bearerToken);
+                            showDialog(
+                              context: context,
+                              builder: (ctx) => AlertDialog(
+                                backgroundColor: Colors.white,
+                                insetPadding: EdgeInsets.all(8),
+                                contentPadding: EdgeInsets.all(8),
+                                title: SizedBox(),
+                                content: SizedBox(
+                                  width: MediaQuery.sizeOf(context).width,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+
+                                        Image.asset(AppImages.remove),
+
+                                        CustomText(
+                                          text:"Are You Sure?",
+                                          fontSize: 22.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.black_80,
+                                        ),
+
+                                        CustomText(
+                                          text:"Do you want to log out ?",
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.black_80,
+                                        ),
+
+                                        SizedBox(
+                                          height: 8.h,
+                                        ),
+
+                                        CustomButton(onTap: (){
+                                          Navigator.of(context).pop();
+                                          Get.toNamed(AppRoutes.loginScreen);
+                                          SharePrefsHelper.remove(AppConstants.bearerToken);
+                                        },title:"Yes",height: 45.h,fontSize: 12.sp,fillColor: AppColors.appColors),
+
+                                        SizedBox(
+                                          height: 12.h,
+                                        ),
+                                        CustomButton(onTap: (){
+                                          Navigator.of(context).pop();
+                                        },title:"NO",height:45.h,
+                                          fontSize: 12.sp,
+                                          fillColor: AppColors.white,
+                                          textColor: AppColors.appColors,
+                                          isBorder: true,borderWidth: 1,
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+
                           }
                       ),
                       /// Divider to separate item

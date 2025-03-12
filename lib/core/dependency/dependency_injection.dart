@@ -9,6 +9,5 @@ class DependencyInjection extends Bindings {
 
 
 
-
   }
 }

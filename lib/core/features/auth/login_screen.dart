@@ -164,7 +164,81 @@ class _LoginScreenState extends State<LoginScreen> {
                             height: isTablet?70:60,
                             onTap: () {
 
-                              Get.toNamed(AppRoutes.homeScreen);
+                              showDialog(
+                                context: context,
+                                builder: (ctx) => AlertDialog(
+                                  backgroundColor: Colors.white,
+                                  insetPadding: EdgeInsets.all(8),
+                                  contentPadding: EdgeInsets.all(8),
+                                  title: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+
+                                      Text(""),
+
+                                     InkWell(
+                                       onTap: (){
+                                         Navigator.of(context).pop();
+                                       },
+                                         child: Icon(Icons.close))
+                                    ],
+                                  ),
+                                  content: SizedBox(
+                                    width: MediaQuery.sizeOf(context).width,
+                                    height: MediaQuery.sizeOf(context).height/3,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+
+                                         // Image.asset(AppImages.remove),
+
+                                          CustomText(
+                                            text:"Are you user or admin?",
+                                            fontSize: 18.sp,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.black_80,
+                                          ),
+
+
+                                          SizedBox(
+                                            height: 12.h,
+                                          ),
+
+                                          CustomButton(onTap: (){
+                                            Navigator.of(context).pop();
+                                            Get.toNamed(AppRoutes.homeScreen);
+                                          },title:"User",height: 45.h,fontSize: 12.sp,fillColor: AppColors.appColors),
+
+                                          SizedBox(
+                                            height: 16.h,
+                                          ),
+                                          CustomButton(onTap: (){
+                                            Navigator.of(context).pop();
+                                            Get.toNamed(AppRoutes.adminHomeScreen);
+                                          },title:"Admin",height:45.h,
+                                            fontSize: 12.sp,
+                                            fillColor: AppColors.appColors,
+                                            isBorder: true,borderWidth: 1,
+                                          ),
+
+                                          SizedBox(
+                                            height: 12.h,
+                                          ),
+                                          CustomText(
+                                            text:"Choose one and explore the world of restaurants.",
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.black_80,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              );
+
                             },
                             title: AppStrings.logIn,
                             fontSize: isTablet ? 16 : 14,
@@ -244,7 +318,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-                  )
+                    )
                     ],
                   ),
                 );

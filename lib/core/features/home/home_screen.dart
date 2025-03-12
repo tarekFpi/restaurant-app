@@ -166,38 +166,43 @@ class _HomeScreenState extends State<HomeScreen> {
                     scrollDirection: Axis.horizontal,
                     itemCount: 3,
                     itemBuilder: (context, index) {
-                      return Align(
-                        alignment: Alignment.centerLeft,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.all(Radius.circular(24)),
-                            child: Stack(
-                              children: [
-                                Image.asset(
-                                  AppImages.recipe,
-                                  width: 120,
-                                  height: 60,
-                                  fit: BoxFit.fill,
-                                ),
-                                Container(
-                                  width: 120,
-                                  height: 60,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.4),
-                                    borderRadius: BorderRadius.circular(16),
+                      return GestureDetector(
+                        onTap: (){
+                          Get.toNamed(AppRoutes.restaurantsDetailsScreen);
+                        },
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.all(Radius.circular(24)),
+                              child: Stack(
+                                children: [
+                                  Image.asset(
+                                    AppImages.recipe,
+                                    width: 120,
+                                    height: 60,
+                                    fit: BoxFit.fill,
                                   ),
-                                  child: Text(
-                                    "Italian",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
+                                  Container(
+                                    width: 120,
+                                    height: 60,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: Colors.black.withOpacity(0.4),
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: Text(
+                                      "Italian",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -271,7 +276,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
 
                 Column(
-              children: List.generate(3, (index){
+                children: List.generate(3, (index){
 
                 return GestureDetector(
                   onTap: (){

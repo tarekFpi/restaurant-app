@@ -194,7 +194,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           ),
                         ),
 
-
+                        SizedBox(
+                          height: 8.h,
+                        ),
+                        Text(
+                          "If you cancel after reserving a restaurant table, the restaurant will charge a 5% cancellation fee, and if you don't show up after reserving a table, they will charge a 3% delay fee, but you can reschedule at any time.",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                          maxLines: 10,
+                        ),
                       ],
                     ),
                   ),

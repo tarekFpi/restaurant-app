@@ -1,5 +1,9 @@
 // ignore_for_file: prefer_const_constructors
 import 'package:get/get.dart';
+import 'package:restaurant_booking/core/features/admin/admin_Info/open_details_screen.dart';
+import 'package:restaurant_booking/core/features/admin/admin_Info/reservations_policies_screen.dart';
+import 'package:restaurant_booking/core/features/admin/admin_Info/socialmedia_screen.dart';
+import 'package:restaurant_booking/core/features/admin/home/admin_home_screen.dart';
 import 'package:restaurant_booking/core/features/auth/forgot_password/forgot_password.dart';
 import 'package:restaurant_booking/core/features/auth/login_screen.dart';
 import 'package:restaurant_booking/core/features/auth/sign_up/sign_up_screen.dart';
@@ -11,19 +15,25 @@ import 'package:restaurant_booking/core/features/booking/payment_screen.dart';
 import 'package:restaurant_booking/core/features/booking/reservation_complete_screen.dart';
 import 'package:restaurant_booking/core/features/booking/reservation_screen.dart';
 import 'package:restaurant_booking/core/features/booking/restaurant_book_details_screen.dart';
+import 'package:restaurant_booking/core/features/category/restaurants_details_screen.dart';
+import 'package:restaurant_booking/core/features/discover/today_restaurant_screen.dart';
 import 'package:restaurant_booking/core/features/favourites/favourites_screen.dart';
 import 'package:restaurant_booking/core/features/home/home_screen.dart';
 import 'package:restaurant_booking/core/features/language/language_screen.dart';
 import 'package:restaurant_booking/core/features/notification/notification_screen.dart';
+import 'package:restaurant_booking/core/features/privacyPolicy/about_us_screen.dart';
+import 'package:restaurant_booking/core/features/privacyPolicy/privacyPolicy_screen.dart';
+import 'package:restaurant_booking/core/features/privacyPolicy/terms_conditions_screen.dart';
 import 'package:restaurant_booking/core/features/profile/edit_profile_screen.dart';
 import 'package:restaurant_booking/core/features/profile/faqs_screen.dart';
 import 'package:restaurant_booking/core/features/profile/my_booking_screen.dart';
-import 'package:restaurant_booking/core/features/profile/profile_screen.dart';
+import 'package:restaurant_booking/core/features/admin/profile/profile_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/navigate_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/re_schedule_request_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/re_schedule_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/reservation_request_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/write_review_screen.dart';
+import 'package:restaurant_booking/core/features/review/review_screen.dart';
 import 'package:restaurant_booking/core/features/splash/onboarding_screen.dart';
 import 'package:restaurant_booking/core/features/splash/splash_screen.dart';
 
@@ -56,6 +66,16 @@ class AppRoutes {
   static const String writeReviewScreen = "/WriteReviewScreen";
   static const String languageScreen = "/LanguageScreen";
   static const String faqsScreen = "/FaqsScreen";
+  static const String restaurantsDetailsScreen = "/RestaurantsDetailsScreen";
+  static const String todayRestaurantScreen = "/TodayRestaurantScreen";
+  static const String reviewScreen = "/ReviewScreen";
+  static const String privacypolicyScreen = "/PrivacypolicyScreen";
+  static const String termsConditionsScreen = "/TermsConditionsScreen";
+  static const String aboutUSScreen = "/AboutUSScreen";
+  static const String adminHomeScreen = "/AdminHomeScreen";
+  static const String socialmediaScreen = "/SocialmediaScreen";
+  static const String openDetailsScreen = "/OpenDetailsScreen";
+  static const String reservationPoliciesScreen = "/ReservationPoliciesScreen";
 
 
 
@@ -104,17 +124,33 @@ class AppRoutes {
 
     GetPage(name: notificationScreen, page: () => NotificationScreen()),
 
-    GetPage(name: profileScreen, page: () => ProfileScreen()),
+    GetPage(name: profileScreen, page: () => AdminProfileScreen()),
 
     GetPage(name: editProfileScreen, page: () => EditProfileScreen()),
 
     GetPage(name: myBookingScreen, page: () => MyBookingScreen()),
 
     GetPage(name: writeReviewScreen, page: () => WriteReviewScreen()),
-
     GetPage(name: languageScreen, page: () => LanguageScreen()),
-
     GetPage(name: faqsScreen, page: () => FaqsScreen()),
+    GetPage(name: restaurantsDetailsScreen, page: () => RestaurantsDetailsScreen()),
+    GetPage(name: todayRestaurantScreen, page: () => TodayRestaurantScreen()),
+
+    GetPage(name: reviewScreen, page: () => ReviewScreen()),
+
+    GetPage(name: privacypolicyScreen, page: () => PrivacypolicyScreen()),
+
+    GetPage(name: termsConditionsScreen, page: () => TermsConditionsScreen()),
+
+    GetPage(name: aboutUSScreen, page: () => AboutUSScreen()),
+
+    GetPage(name: adminHomeScreen, page: () => AdminHomeScreen()),
+
+    GetPage(name: socialmediaScreen, page: () => SocialmediaScreen()),
+
+    GetPage(name: openDetailsScreen, page: () => OpenDetailsScreen()),
+
+    GetPage(name: reservationPoliciesScreen, page: () => ReservationPoliciesScreen()),
 
 
   ];

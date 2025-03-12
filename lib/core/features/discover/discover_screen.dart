@@ -143,24 +143,29 @@ class _DiscoverHomeScreenState extends State<DiscoverHomeScreen> {
                        CustomText(
                          text: "Best of the today  food list update",
                          fontSize: 12.sp,
-                         fontWeight: FontWeight.w400,
-                          color: AppColors.grey_3,
+                         fontWeight: FontWeight.w500,
+                          color: AppColors.grey_1,
                        ),
                      ],
                    ),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: "See All",
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.black,
-                        ),
-                        SizedBox(
-                          width: 4.w,
-                        ),
-                        Icon(Icons.arrow_forward_ios_rounded,size: 24,)
-                      ],
+                    GestureDetector(
+                      onTap: (){
+                        Get.toNamed(AppRoutes.todayRestaurantScreen);
+                      },
+                      child: Row(
+                        children: [
+                          CustomText(
+                            text: "See All",
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.black,
+                          ),
+                          SizedBox(
+                            width: 4.w,
+                          ),
+                          Icon(Icons.arrow_forward_ios_rounded,size: 24,)
+                        ],
+                      ),
                     )
                   ],
                 ),

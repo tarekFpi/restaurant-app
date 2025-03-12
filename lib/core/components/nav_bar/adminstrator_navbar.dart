@@ -4,6 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:restaurant_booking/core/components/custom_text/custom_text.dart';
+import 'package:restaurant_booking/core/features/admin/home/admin_home_screen.dart';
+import 'package:restaurant_booking/core/features/admin/profile/profile_screen.dart';
+import 'package:restaurant_booking/core/features/admin/reservations/reservations_screen.dart';
 import 'package:restaurant_booking/core/utils/app_colors/app_colors.dart';
 import 'package:restaurant_booking/core/utils/app_icons/app_icons.dart';
 import 'package:restaurant_booking/core/utils/app_strings/app_strings.dart';
@@ -23,18 +26,20 @@ class _UserNavBarState extends State<AdminstratorNavbar> {
 
   final List<String> selectedIcon = [
     AppIcons.home,
-    AppIcons.userAdd,
+    AppIcons.note_favorite,
+    AppIcons.profile,
   ];
 
   final List<String> unselectedIcon = [
     AppIcons.home,
-    AppIcons.userAdd,
+    AppIcons.note_favorite,
+    AppIcons.profile,
   ];
 
   final List<String> userNavText = [
     AppStrings.home,
-    AppStrings.create,
-
+    AppStrings.reserved,
+    AppStrings.profile,
   ];
 
   @override
@@ -50,8 +55,9 @@ class _UserNavBarState extends State<AdminstratorNavbar> {
         final isTablet = constraints.maxWidth > 600;
 
         return Container(
-          padding: EdgeInsets.symmetric(horizontal: isTablet ? 12.w : 20.w),
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
           decoration: BoxDecoration(
+            color: AppColors.white_50,
             borderRadius: BorderRadius.only(
                 topLeft:Radius.circular(50),
                 topRight: Radius.circular(50),
@@ -59,7 +65,7 @@ class _UserNavBarState extends State<AdminstratorNavbar> {
                 bottomRight: Radius.circular(12)
             ),
           ),
-          height: isTablet ? 110.h : 95.h, // Adjust height for tablets
+          height: 85.h, // Adjust height for tablets
           width: constraints.maxWidth,
           alignment: Alignment.center,
           child: Row(
@@ -91,8 +97,8 @@ class _UserNavBarState extends State<AdminstratorNavbar> {
   /// **Selected Navigation Item (Highlighted Button)**
   Widget _buildSelectedNavItem(int index, bool isTablet) {
     return Card(
-      elevation: 85,
-      shadowColor: AppColors.primary,
+      elevation: 70,
+      shadowColor: AppColors.appColors,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
             topLeft:Radius.circular(50),
@@ -103,10 +109,10 @@ class _UserNavBarState extends State<AdminstratorNavbar> {
       ),
       color: Colors.transparent,
       child: Container(
-        height: isTablet ? 100.h : 85.h,
-        width: isTablet ? 80.w : 80.w,
+        height: 70.h,
+        width:  70.w,
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: AppColors.appColors,
           borderRadius:  BorderRadius.only(
               topLeft:Radius.circular(50),
               topRight: Radius.circular(50),
@@ -144,12 +150,12 @@ class _UserNavBarState extends State<AdminstratorNavbar> {
           unselectedIcon[index],
           height: isTablet ? 28.h : 24.h,
           width: isTablet ? 28.w : 24.w,
-          color: AppColors.primary,
+          color: AppColors.appColors,
         ),
         SizedBox(height: 4),
         CustomText(
           text: userNavText[index],
-          color: AppColors.black,
+          color: AppColors.appColors,
           fontWeight: FontWeight.w600,
           fontSize: isTablet ? 6.sp : 12.sp,
         ),
@@ -161,12 +167,15 @@ class _UserNavBarState extends State<AdminstratorNavbar> {
     if (index != bottomNavIndex) {
       switch (index) {
         case 0:
-         // Get.offAll(() => AdminstratorHomeScreen());
+          Get.offAll(() => AdminHomeScreen());
           break;
         case 1:
-        ///  Get.to(() => AdministratiorCreateScreen());
+          Get.to(() => ReservationsScreen());
           break;
 
+        case 2:
+          Get.to(() => AdminProfileScreen());
+          break;
       }
     }
   }

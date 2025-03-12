@@ -154,7 +154,6 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
     );
   }
 
-
   Widget _buildRatingSummary() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

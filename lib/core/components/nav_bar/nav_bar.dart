@@ -7,7 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:restaurant_booking/core/components/custom_text/custom_text.dart';
 import 'package:restaurant_booking/core/features/discover/discover_screen.dart';
 import 'package:restaurant_booking/core/features/home/home_screen.dart';
-import 'package:restaurant_booking/core/features/profile/profile_screen.dart';
+import 'package:restaurant_booking/core/features/admin/profile/profile_screen.dart';
 import 'package:restaurant_booking/core/features/reserved/reserved_screen.dart';
 import 'package:restaurant_booking/core/utils/app_colors/app_colors.dart';
 import 'package:restaurant_booking/core/utils/app_icons/app_icons.dart';
@@ -182,7 +182,7 @@ class _NavBarState extends State<NavBar> {
           Get.offAll(() => ReservedScreen());
           break;
         case 3:
-          Get.offAll(() => ProfileScreen());
+          Get.offAll(() => AdminProfileScreen());
           break;
       }
     }

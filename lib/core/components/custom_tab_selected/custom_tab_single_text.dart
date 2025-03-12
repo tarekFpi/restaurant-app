@@ -58,16 +58,19 @@ class CustomTabSingleText extends StatelessWidget {
                   ),
                 ),
               ),
-              child: Text(
-                tabs[index],
-                style: GoogleFonts.poppins(
-                  color: selectedIndex == index
-                      ? selectedColor
-                      : isTextColorActive!
-                      ? textColor
-                      : unselectedColor,
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.w500,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  tabs[index],
+                  style: GoogleFonts.poppins(
+                    color: selectedIndex == index
+                        ? selectedColor
+                        : isTextColorActive!
+                        ? textColor
+                        : unselectedColor,
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ),

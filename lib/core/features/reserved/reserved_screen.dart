@@ -438,7 +438,7 @@ class _ReservedScreenState extends State<ReservedScreen> {
                           height: 30.h,
                           width: 100.w,
                           onTap: () {
-
+                            Get.toNamed(AppRoutes.writeReviewScreen);
                           },
                           title: "Write Review",
                           fontSize:  10.sp,
